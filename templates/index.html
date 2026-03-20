@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glassmorphic Glowing Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-theme="light">
+    
+    <!-- Layered Curved Background Design -->
+    <div class="bg-layer base-gradient"></div>
+    <div class="bg-layer bottom-curved-shape"></div>
+    <div class="bg-layer top-curved-shape"></div>
+    
+    <!-- Floating Blobs -->
+    <div class="floating-blob blob-1"></div>
+    <div class="floating-blob blob-2"></div>
+    <div class="floating-blob blob-3"></div>
+
+    <!-- SVG Wave -->
+    <svg class="bg-svg-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+      <defs>
+        <linearGradient id="wave-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#fbc2eb" />
+          <stop offset="100%" stop-color="#fcd6e3" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#wave-gradient)" fill-opacity="0.8" d="M0,192L48,197.3C96,203,192,213,288,208C384,203,480,181,576,192C672,203,768,245,864,250.7C960,256,1056,224,1152,197.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    </svg>
+
+    <!-- Settings Overlay & Settings Panel -->
+    <div class="settings-overlay" id="settings-overlay"></div>
+    <div class="settings-panel" id="settings-panel">
+        <div class="settings-header">
+            <h2><i class="fa-solid fa-gear"></i> Settings</h2>
+            <button class="settings-close-btn" id="settings-close-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="settings-list">
+            
+            <div class="setting-item">
+                <div class="setting-label"><i class="fa-solid fa-moon"></i> Dark Mode</div>
+                <label class="switch">
+                    <input type="checkbox" id="setting-dark-mode"> 
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-label"><i class="fa-solid fa-volume-high"></i> Sound Effects</div>
+                <label class="switch">
+                    <input type="checkbox" id="setting-sound" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="setting-label"><i class="fa-solid fa-clock-rotate-left"></i> Show History</div>
+                <label class="switch">
+                    <input type="checkbox" id="setting-history" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <div class="setting-divider"></div>
+
+            <button class="setting-action-btn" id="reset-calc-btn">
+                <i class="fa-solid fa-rotate-right"></i> Reset Calculator
+            </button>
+            
+            <form method="POST" action="/" class="setting-form">
+                <button type="submit" name="clear" value="true" class="setting-action-btn danger">
+                    <i class="fa-solid fa-trash-can"></i> Clear History
+                </button>
+            </form>
+            
+        </div>
+    </div>
+
+    <div class="app-layout">
+        <!-- Main Calculator Section -->
+        <main class="calculator-section premium-card">
+            
+            <div class="top-bar">
+                <button class="menu-toggle top-icon" id="menu-toggle" title="Settings">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="app-title">
+                    <div class="app-title-main">Calculator</div>
+                    <div class="app-title-sub"><i class="fa-solid fa-calculator"></i> Standard</div>
+                </div>
+                <button class="history-toggle top-icon" id="history-toggle" title="Show History">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </button>
+            </div>
+
+            <div class="calculator-display">
+                {% if error %}
+                    <div class="display-error">{{ error }}</div>
+                {% endif %}
+                
+                <div class="display-history" id="display-history">
+                    {% if result and ' = ' in result %}
+                        {{ result.split(' = ')[0] }} =
+                    {% endif %}
+                </div>
+                <div class="display-main" id="display-main">
+                    {% if result and ' = ' in result %}
+                        {{ result.split(' = ')[1] }}
+                    {% elif result %}
+                        {{ result }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="calculator-keypad">
+                <button class="key action clear-btn" data-action="clear" style="grid-column: span 2;">AC</button>
+                <button class="key action backspace-btn" data-action="backspace"><i class="fa-solid fa-delete-left"></i></button>
+                <button class="key operator" data-op="/"><i class="fa-solid fa-divide"></i></button>
+
+                <button class="key number" data-num="7">7</button>
+                <button class="key number" data-num="8">8</button>
+                <button class="key number" data-num="9">9</button>
+                <button class="key operator" data-op="*"><i class="fa-solid fa-xmark"></i></button>
+
+                <button class="key number" data-num="4">4</button>
+                <button class="key number" data-num="5">5</button>
+                <button class="key number" data-num="6">6</button>
+                <button class="key operator" data-op="-"><i class="fa-solid fa-minus"></i></button>
+
+                <button class="key number" data-num="1">1</button>
+                <button class="key number" data-num="2">2</button>
+                <button class="key number" data-num="3">3</button>
+                <button class="key operator" data-op="+"><i class="fa-solid fa-plus"></i></button>
+
+                <button class="key number zero" data-num="0" style="grid-column: span 2;">0</button>
+                <button class="key number" data-num=".">.</button>
+                <button class="key operator equals" data-action="calculate"><i class="fa-solid fa-equals"></i></button>
+            </div>
+            
+            <form id="calc-form" method="POST" action="/" style="display: none;">
+                <input type="hidden" name="number1" id="hidden-num1">
+                <input type="hidden" name="operation" id="hidden-op">
+                <input type="hidden" name="number2" id="hidden-num2">
+            </form>
+        </main>
+
+        <!-- History Section -->
+        <aside class="history-section premium-card" id="history-panel-desktop">
+            <div class="history-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> History</h2>
+                <div class="history-controls">
+                    <form method="POST" action="/" style="margin: 0; display: inline-block;">
+                        <button type="submit" name="clear" value="true" class="clear-history-btn" title="Clear History">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </form>
+                    <button class="history-close-btn" id="history-close-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            
+            <div class="history-list">
+                {% if history %}
+                    {% for item in history %}
+                        <div class="history-item {% if loop.first %}latest{% endif %}">
+                            <div class="history-equation">
+                                {% if ' = ' in item %}
+                                    {{ item.split(' = ')[0] }} = 
+                                {% else %}
+                                    Result
+                                {% endif %}
+                            </div>
+                            <div class="history-result">
+                                {% if ' = ' in item %}
+                                    {{ item.split(' = ')[1] }}
+                                {% else %}
+                                    {{ item }}
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="history-empty">No history available</div>
+                {% endif %}
+            </div>
+        </aside>
+    </div>
+
+    <!-- Click sound JS logic -->
+    <audio id="click-sound" preload="auto"></audio>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
