@@ -8,6 +8,11 @@ A full-stack, responsive web application that provides a beautiful, high-contras
 ## 🎯 Project Objective
 The goal of this project was to design and implement a fully functional calculator application that flawlessly bridges backend computation with premium, mobile-first frontend aesthetics. The architecture strictly separates mathematical logic (Flask/Python) from client-side rendering, ensuring graceful error handling and an immersive user experience.
 
+## 🚀 Live Demo
+👉 https://calculator-qlxq.onrender.com/
+
+🎥 **Demo Video (Google Drive):**  
+👉 https://drive.google.com/file/d/1UKwmLk-iL_2x__4wFAVPuY0lyA4KJVJs/view
 ---
 
 ## ✨ Key Features
